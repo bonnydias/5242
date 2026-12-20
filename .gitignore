@@ -1,0 +1,12 @@
+# secrets and personal settings
+.env
+config.yaml
+# local working files (the cloud run rebuilds data/watch.db from data/history/)
+data/watch.db
+data/debug/
+data/demo*
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.zip

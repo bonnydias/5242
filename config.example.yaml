@@ -1,0 +1,199 @@
+# tower5242-watch configuration
+# Copy to config.yaml and edit. Secrets (tokens, passwords, API keys) go in .env, never here.
+
+building:
+  name: "5242 Towers (52|42 by Emaar), Dubai Marina"
+  # Midpoint of the two towers. Property Finder's location data (Dec 2026):
+  #   5242 Tower 1: 25.071314, 55.124996    5242 Tower 2: 25.070799, 55.125690  (about 90 m apart)
+  center: {lat: 25.07106, lng: 55.12534}
+  towers:
+    - {name: "5242 Tower 1", lat: 25.071314, lng: 55.124996}
+    - {name: "5242 Tower 2", lat: 25.070799, lng: 55.125690}
+  # Map box searched on Airbnb (metres from centre). Airbnb shows approximate pins, so keep some margin.
+  search_radius_m: 450
+  # A listing with no "5242" in its text but a pin within this distance of a tower is flagged "likely"
+  # (alerts say "building unverified"). In tests, unnamed 5242-looking listings sat 0-60 m from a tower,
+  # while neighbouring buildings' listings sat 100-150 m away.
+  likely_radius_m: 75
+  # 5242 has studios to 4-bedroom units; an unverified match with more bedrooms is another building.
+  max_bedrooms: 4
+  # Text that proves a listing is in the building (case-insensitive regexes).
+  keywords:
+    - '\b52\s*(?:[|\-–/·]|\s[Il]\s)?\s*42\b'   # 5242, 52|42, 52/42, 52-42, 52 42, "52 I 42\"
+    - 'fifty[\s-]*two[\s-]*forty[\s-]*two'
+  # Neighbouring buildings: a "likely" match whose text names one of these is dropped.
+  neighbour_names:
+    - Marina Gate
+    - Jumeirah Living
+    - Sparkle
+    - Vida
+    - Address
+    - Damac Heights
+    - Cayan
+    - Infinity Tower
+    - Marina 101
+    - Princess Tower
+    - Elite Residence
+    - 23 Marina
+    - Torch
+    - Sulafa
+    - Ocean Heights
+    - Dream Tower
+    - Orra
+    - Paloma
+    - Aurora
+    - Attessa
+    - Delphine
+    - Shemara
+    - Beauport
+    - Murjan
+    - Rimal
+    - Bahar
+    - Sadaf
+    - Shams
+    - Amwaj
+    - Bluewaters
+    - Marina Vista
+    - Beach Vista
+    - Sunrise Bay
+    - Grand Bleu
+    - Palace Beach
+    - Beachfront
+    - Marina Shores
+    - Stella Maris
+    - LIV
+    - Silverene
+    - Botanica
+    - Marina Star
+    - Marina Arcade
+    - Trident
+  # Listings you have confirmed are in 5242 (always tracked) or confirmed are NOT (never alert).
+  # Manage these with:  python -m towerwatch pin airbnb 1187561464457919343
+  pinned: {}
+  ignored: {}
+
+alerts:
+  # The number that matters to you: alert when ONE NIGHT costs less than this.
+  nightly_threshold_aed: 400
+  # total = everything the site charges for the night (nightly rate + cleaning + service fees + taxes shown)
+  # base  = the headline nightly rate only (more alerts, but some will not be real deals)
+  compare: total
+  # Dubai Tourism Dirham is often collected by the host at check-in and is NOT in the site price.
+  # true = add an estimate (per bedroom per night) before comparing with the threshold.
+  add_tourism_dirham: false
+  tourism_dirham_per_bedroom_aed: 10
+  # Alert on "likely" matches too (pin within likely_radius_m, no 5242 in the text). Labelled as unverified.
+  alert_on_likely: true
+  # 1-month stays: alert when a month costs less than this (Property Finder / Dubizzle monthly
+  # listings, and Airbnb 30-night stays). null = no threshold.
+  monthly_threshold_aed: 10000
+  # Yearly rent target (null = none; you still get price-drop and new-listing alerts).
+  yearly_threshold_aed: null
+  # Alert when a tracked listing's price falls by at least this percentage.
+  price_drop_pct: 10
+  # Alert about new monthly/yearly listings in the building.
+  new_long_term_listing: true
+  # Do not repeat the same alert within this many hours unless the price falls further.
+  realert_hours: 24
+  # Warn you if a site keeps failing (blocked, layout changed) so you know you might miss deals.
+  source_failure_alert_after: 3
+
+  channels:
+    console: true
+    desktop: true          # macOS / Linux desktop notification when run on your computer
+    ntfy:                  # free push to your phone, no account: install the ntfy app, subscribe to the topic
+      enabled: false
+      server: https://ntfy.sh
+      topic_env: NTFY_TOPIC
+    telegram:
+      enabled: false
+      bot_token_env: TELEGRAM_BOT_TOKEN
+      chat_id_env: TELEGRAM_CHAT_ID
+    email:
+      enabled: false
+      smtp_host: smtp.gmail.com
+      smtp_port: 587
+      username_env: SMTP_USERNAME
+      password_env: SMTP_PASSWORD    # for Gmail: an App Password, not your normal password
+      to_env: ALERT_EMAIL_TO
+
+search:
+  guests: 2
+  lookahead_days: 60       # how far ahead to look for cheap nights
+  # Stay lengths searched. Many hosts and property managers in 5242 require a 2- or 3-night minimum,
+  # and Airbnb / Booking.com hide a listing from any search shorter than its minimum. So each run also
+  # searches 2- and 3-night stays and compares the price PER NIGHT with your target.
+  # always_check_next_days: check-ins starting today that are searched on every run (last-minute drops)
+  # rotating_dates_per_run: further check-in dates per run, rotating through the lookahead window
+  stays:
+    - {nights: 1, always_check_next_days: 4, rotating_dates_per_run: 5}
+    - {nights: 2, always_check_next_days: 1, rotating_dates_per_run: 2}
+    - {nights: 3, always_check_next_days: 1, rotating_dates_per_run: 2}
+  currency: AED
+  polite_delay_seconds: [4, 9]   # random pause between requests to the same site
+  proxy_env: HTTPS_PROXY_FOR_SCRAPING  # optional proxy URL for the scrapers
+
+sources:
+  airbnb:
+    enabled: true
+    zoom: 16
+    # 1-month stays on Airbnb (hosts give big monthly discounts). Compared with monthly_threshold_aed.
+    monthly:
+      enabled: true
+      nights: 30
+      start_in_days: [3, 14, 30]   # move-in dates searched: in 3 days, 2 weeks and a month
+      every_minutes: 360
+  booking:
+    enabled: true
+    # Searches around the towers' coordinates, nearest first (5242 apartments come up 30-90 m away),
+    # and keeps listings that name 5242 or sit within likely_radius_m. Booking ignores URL price filters.
+    radius_m: 250           # stop paging once results are further than this from the towers
+    max_pages: 3
+  agoda:
+    enabled: true
+    # Official Agoda Affiliate API (free partner sign-up). If keys are missing, the browser mode is used.
+    site_id_env: AGODA_SITE_ID
+    api_key_env: AGODA_API_KEY
+    hotel_ids: []          # Agoda property IDs of 5242 units you want priced through the API
+    city_id: 2994          # Dubai
+    text_query: "5242 Dubai Marina"
+  bayut:
+    # Bayut answered automated requests with a "Security check" page in tests (Dec 2026), so this is off.
+    # The watcher never tries to get past a bot check. Use Bayut's own saved-search email alerts instead
+    # (see README). Set true to try from your home connection: if Bayut serves the page, it is parsed.
+    enabled: false
+    every_minutes: 180       # long-term listings change slowly; no need to load the portals every run
+    max_pages: 8
+    urls:
+      daily:   https://www.bayut.com/to-rent/apartments/dubai/dubai-marina/5242-towers/?rent_frequency=daily
+      monthly: https://www.bayut.com/to-rent/apartments/dubai/dubai-marina/5242-towers/?rent_frequency=monthly
+      yearly:  https://www.bayut.com/to-rent/apartments/dubai/dubai-marina/5242-towers/?rent_frequency=yearly
+  propertyfinder:
+    enabled: true
+    every_minutes: 180
+    max_pages: 8             # 180 yearly listings in Dec 2026 = 8 pages of 25, cheapest first
+    urls:
+      daily:   https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=d&ob=pa
+      monthly: https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=m&ob=pa
+      yearly:  https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=y&ob=pa
+  dubizzle:
+    # Dubizzle's short-term section has 1-month rentals. In tests from a cloud server it answered with a bot
+    # check; from a home connection it may serve the page. The watcher only reads pages Dubizzle serves
+    # openly: if it is blocked you get ONE alert saying so. Then use Dubizzle's own saved-search alert
+    # (README) and set this to false.
+    enabled: true
+    every_minutes: 180
+    max_pages: 3
+    urls:
+      short_term: https://dubai.dubizzle.com/property-for-rent/short-term/apartmentflat/?keywords=5242
+      long_term:  https://dubai.dubizzle.com/property-for-rent/residential/apartmentflat/?keywords=5242
+
+storage:
+  db_path: data/watch.db
+  debug_dir: data/debug     # raw pages saved when a site fails, for /fix-source
+  report_path: data/report.html
+  keep_days: 180            # price history kept; older observations are deleted
+  # Optional: keep the history as plain CSV files in this folder (used by the daily cloud run, which
+  # commits them to git). The SQLite database is rebuilt from them when it is missing.
+  history_dir: null
+  hero_image: assets/hero.jpg
