@@ -13,8 +13,10 @@ step by step. Do not change code, settings or the schedule during the run.
 4. **Current deals.** `python -m towerwatch --config cloud.yaml deals` (nights under AED 400 and 1-month stays
    under AED 10,000 seen in the last 72 hours).
 5. **Save the history.** Commit `data/history/`, `data/report.html` and `data/checks.log` to `main` with the
-   message `Daily check <YYYY-MM-DD>` and push. If the push is rejected because `main` moved, run
-   `git pull --rebase` once and push again. Never force-push.
+   message `Daily check <YYYY-MM-DD>` and push. If the push is refused for lack of access, call `add_repo`
+   (owner `bonnydias`, repo `5242`, access `push`) and push again. If it is rejected because `main` moved,
+   run `git pull --rebase` once and push again. Never force-push. If pushing still fails, say so in the
+   reply (the prices are still reported; only the history is not saved).
 6. **Dashboard (optional).** If the claude-artifacts tools are available, republish `data/report.html` to the
    "5242 Price Watch" artifact (slug `ec9cfb3a-c52d-4350-844d-7081f67fa719`; get its current version with
    `get_artifact` first). Skip this step quietly if those tools are not available.
