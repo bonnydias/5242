@@ -192,7 +192,8 @@ def test_agoda_picks_stays_across_lengths(cfg):
     d = date(2026, 12, 20)
     stays = [(d, 1), (date(2026, 12, 21), 1), (date(2026, 12, 22), 1), (d, 2), (d, 3), (date(2026, 12, 21), 3)]
     ctx = Context(cfg=cfg, matcher=BuildingMatcher(cfg["building"]), stays=stays, debug_dir=Path("/tmp"))
-    assert agoda._pick_stays(ctx, 4) == [(d, 1), (d, 2), (d, 3), (date(2026, 12, 21), 1)]
+    # furthest date of each length first (near dates are often booked out), then the nearest
+    assert agoda._pick_stays(ctx, 4) == [(date(2026, 12, 22), 1), (d, 2), (date(2026, 12, 21), 3), (d, 1)]
 
 
 def test_property_finder_weekly_counts_per_night():

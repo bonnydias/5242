@@ -28,7 +28,9 @@ step by step. Do not change code, settings or the schedule during the run.
 6. **Dashboard (optional).** If the claude-artifacts tools are available, republish `data/report.html` to the
    "5242 Price Watch" artifact (slug `ec9cfb3a-c52d-4350-844d-7081f67fa719`; get its current version with
    `get_artifact` first). Skip this step quietly if those tools are not available.
-7. **Reply** with the message the owner will get as the notification, plain text, under 700 characters:
+7. **Reply** with the message the owner will get as the notification, plain text, under 700 characters.
+   Do every retry (push, Gmail) BEFORE writing it: the summary must be your very last message, because only
+   the last message reaches the owner. If saving the history failed, say so in one short line at the end.
    - First line: `5242: DEAL ...` when step 3 or 4 found any deal, otherwise
      `5242: no deal this week. Cheapest night AED <x> (<date>, <n>-night stay, <site>), cheapest month AED <y>.`
    - Then each deal on its own line: price per night (or per month), dates, stay length, tower/bedrooms if

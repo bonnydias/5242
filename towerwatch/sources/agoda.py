@@ -100,15 +100,28 @@ def _api_request(site_id: str, api_key: str, hotel_ids: list, checkin: str, chec
 
 
 def _pick_stays(ctx: Context, limit: int) -> list:
-    """A few of today's stays, spread across lengths (each costs one page per property)."""
+    """A few of the run's stays, spread across lengths AND across the date window.
+
+    Each costs one page per property. The nearest dates are often fully booked (a live run on
+    20 Dec priced none of the 10 properties for that night and the next), so dates are taken from
+    the far end of each length's list first, then the near end, then the middle.
+    """
     by_len: dict[int, list] = {}
-    for d, n in ctx.stays:
+    for d, n in sorted(ctx.stays):
         by_len.setdefault(n, []).append((d, n))
+    def spread(items: list) -> list:
+        out, lo, hi, take_hi = [], 0, len(items) - 1, True
+        while lo <= hi:
+            out.append(items[hi] if take_hi else items[lo])
+            hi, lo = (hi - 1, lo) if take_hi else (hi, lo + 1)
+            take_hi = not take_hi
+        return out
+    queues = {n: spread(v) for n, v in by_len.items()}
     picked = []
-    while len(picked) < limit and any(by_len.values()):
-        for n in sorted(by_len):
-            if by_len[n] and len(picked) < limit:
-                picked.append(by_len[n].pop(0))
+    while len(picked) < limit and any(queues.values()):
+        for n in sorted(queues):
+            if queues[n] and len(picked) < limit:
+                picked.append(queues[n].pop(0))
     return picked
 
 
