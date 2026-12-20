@@ -1,17 +1,17 @@
 # 5242 Price Watch
 
-A watcher for **5242 Tower 1 and Tower 2 (52|42 by Emaar), Dubai Marina**. Every morning a Claude Code
+A watcher for **5242 Tower 1 and Tower 2 (52|42 by Emaar), Dubai Marina**. Every Thursday morning a Claude Code
 cloud scheduled task checks Airbnb, Booking.com and Property Finder and sends you a notification from
 Claude. It tells you about any night under **AED 400** (all-in, including 2- and 3-night stays from hosts
 with a minimum stay), any **1-month stay under AED 10,000**, and the cheapest night and month seen.
 
-## How the daily cloud run works
+## How the weekly cloud run works
 
-- A scheduled task starts a fresh cloud session every morning and follows [`DAILY_RUN.md`](DAILY_RUN.md).
+- A scheduled task starts a fresh cloud session every Thursday at 8:44 am Dubai time and follows [`DAILY_RUN.md`](DAILY_RUN.md).
 - Settings for that run are in [`cloud.yaml`](cloud.yaml) (targets, dates searched, sites).
 - The price history lives in `data/history/` as CSV files. The run rebuilds its database from them,
   checks prices, and commits the updated history back to `main`, so price drops and "already told you"
-  work from one day to the next. `data/report.html` is the dashboard from the latest run.
+  work from one week to the next. `data/report.html` is the dashboard from the latest run.
 - To change the time or stop it: Claude Code on the web → Scheduled tasks (or ask Claude in a session).
 
 This repository is public: anyone can see the code and the public listing prices it collected. It holds
@@ -25,8 +25,8 @@ no keys, passwords or personal details.
 | **Booking.com** | 1-, 2- and 3-night stays: listings nearest the towers (5242 units come up 30–90 m away), keeps those that name 5242 | ✅ tested live |
 | **Agoda** | the properties Agoda's own search suggestions return for "5242 Tower" (10 found), priced for 4 stays a day; prices are before taxes + 5% VAT estimate | ✅ tested live |
 | **Property Finder** | daily, weekly, monthly and yearly rentals in 5242 Tower 1 and Tower 2 (all pages) | ✅ tested live |
-| **Bayut** | yearly / monthly / daily rentals | ✉️ the site blocks automated visitors, so the daily run reads Bayut's saved-search alert emails in your Gmail |
-| **Dubizzle** | short-term section (1-month stays) and long-term rentals | ✉️ same: the daily run reads Dubizzle's saved-search alert emails in your Gmail |
+| **Bayut** | yearly / monthly / daily rentals | ✉️ the site blocks automated visitors, so the weekly run reads Bayut's saved-search alert emails in your Gmail |
+| **Dubizzle** | short-term section (1-month stays) and long-term rentals | ✉️ same: the weekly run reads Dubizzle's saved-search alert emails in your Gmail |
 | **Expedia, Hotels.com** | same operators' 5242 units | ⛔ block automated visitors ("Bot or Not?") |
 | **Marriott Homes & Villas** | ~8 5242 units | ⛔ blocks automated visitors ("Access Denied") |
 | **Deluxe Holiday Homes** (deluxehomes.com) | manages many 5242 units | not added: prices load through its booking engine; its units are listed on Booking.com and Agoda, which are covered |

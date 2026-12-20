@@ -15,7 +15,7 @@ python -m towerwatch check -v --only airbnb --dry-run   # debug one source witho
 python -m towerwatch check --json     # machine-readable summary (use this in routines)
 python -m towerwatch deals            # nights under the target from the last 72 h
 python -m towerwatch status           # which sites are working / blocked
-python -m towerwatch --config cloud.yaml check --json   # what the daily cloud run does (DAILY_RUN.md)
+python -m towerwatch --config cloud.yaml check --json   # what the weekly (Thursday) cloud run does (DAILY_RUN.md)
 python -m towerwatch pin airbnb <id>  # confirm a listing is in 5242 (ignore <source> <id> for the opposite)
 python -m towerwatch calibrate --apply  # re-centre the map box on listings that name 5242
 python -m pytest -q                   # tests (no network)
@@ -45,7 +45,7 @@ Exit codes of `check`: `0` no new deal, `2` at least one new deal alert, `3` eve
   getting the owner's IP blocked by Airbnb or Booking would break the whole watcher.
 - A site failing is expected now and then. A site failing **silently** is the real danger, so every
   adapter must return `ok=False` with an error (never swallow an exception and return an empty success).
-- Never commit `.env` or `config.yaml`. The daily cloud run (see `DAILY_RUN.md`, settings in `cloud.yaml`)
+- Never commit `.env` or `config.yaml`. The weekly cloud run (Thursdays; see `DAILY_RUN.md`, settings in `cloud.yaml`)
   commits only `data/history/` (CSV price history), `data/report.html` and `data/checks.log` to `main`.
   `data/watch.db` is never committed; it is rebuilt from `data/history/` on a fresh machine.
 - This repository is public: never add keys, passwords, personal details or the owner's photos.

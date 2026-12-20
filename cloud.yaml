@@ -1,14 +1,15 @@
-# Settings for the daily Claude Code cloud run (see DAILY_RUN.md). Overrides config.example.yaml.
+# Settings for the weekly (Thursday) Claude Code cloud run (see DAILY_RUN.md). Overrides config.example.yaml.
 alerts:
   nightly_threshold_aed: 400        # one night (also per night on 2-3 night stays), all-in
   monthly_threshold_aed: 10000      # a 1-month stay
-  realert_hours: 20                 # a deal still available the next day is reported again
+  realert_hours: 20                 # a deal still available at the next run is reported again
   channels:
     console: true                   # the run's output is read by Claude, who sends you the notification
     desktop: false
 
 search:
-  # Runs once a day, so each run covers more dates than the 20-minute local schedule did.
+  # Runs once a week: the next 7 nights are always checked (the week until the next run), plus
+  # rotating dates further out.
   stays:
     - {nights: 1, always_check_next_days: 7, rotating_dates_per_run: 7}
     - {nights: 2, always_check_next_days: 2, rotating_dates_per_run: 3}
