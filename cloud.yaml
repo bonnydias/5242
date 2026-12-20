@@ -15,7 +15,7 @@ search:
     - {nights: 3, always_check_next_days: 3, rotating_dates_per_run: 4}
 
 sources:
-  agoda: {enabled: false}      # its page needs CDN servers the cloud network blocks
+  agoda: {enabled: true, max_stays: 4}   # 5242 properties found by name, priced for 4 of the day's stays
   dubizzle: {enabled: false}   # answers cloud servers with a bot check (use Dubizzle's saved-search alert)
   bayut: {enabled: false}      # same
 

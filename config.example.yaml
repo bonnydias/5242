@@ -151,12 +151,15 @@ sources:
     max_pages: 3
   agoda:
     enabled: true
-    # Official Agoda Affiliate API (free partner sign-up). If keys are missing, the browser mode is used.
+    # Finds the 5242 properties through Agoda's search suggestions (refreshed daily), then prices each one
+    # for a few of the run's stays (one page per property per stay, so keep max_stays small).
+    name_queries: ["5242 Tower", "52 42 Tower", "52/42 Tower"]
+    max_stays: 4
+    vat_estimate_pct: 5     # Agoda shows prices before taxes; this estimate is added (alerts say so)
+    # Official Agoda Affiliate API (free partner sign-up) is used instead when these keys and hotel_ids are set.
     site_id_env: AGODA_SITE_ID
     api_key_env: AGODA_API_KEY
-    hotel_ids: []          # Agoda property IDs of 5242 units you want priced through the API
-    city_id: 2994          # Dubai
-    text_query: "5242 Dubai Marina"
+    hotel_ids: []
   bayut:
     # Bayut answered automated requests with a "Security check" page in tests (Dec 2026), so this is off.
     # The watcher never tries to get past a bot check. Use Bayut's own saved-search email alerts instead
@@ -174,6 +177,7 @@ sources:
     max_pages: 8             # 180 yearly listings in Dec 2026 = 8 pages of 25, cheapest first
     urls:
       daily:   https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=d&ob=pa
+      weekly:  https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=w&ob=pa
       monthly: https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=m&ob=pa
       yearly:  https://www.propertyfinder.ae/en/rent/dubai/apartments-for-rent-dubai-marina-5242.html?rp=y&ob=pa
   dubizzle:

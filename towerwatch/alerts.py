@@ -61,6 +61,11 @@ def _unit_label(o: Offer) -> str:
     return " · ".join(parts) if parts else "unit"
 
 
+def _note(o: Offer) -> str:
+    note = (o.extra or {}).get("note")
+    return f" ({note})" if note else ""
+
+
 def _was(o: Offer) -> str:
     orig = (o.extra or {}).get("original_price")
     return f" (was {_fmt_aed(orig / (o.nights or 1))})" if orig else ""
@@ -106,7 +111,7 @@ def build_alerts(db: DB, offers: list[Offer], cfg: dict) -> list[Alert]:
                     title=f"5242 deal: {_fmt_aed(price)}/night on {src}{stay_tag}",
                     body=(f"{_unit_label(o)}{unverified} - {_fmt_aed(price)} per night"
                           f"{' all-in' if a_cfg.get('compare','total') == 'total' and o.fees_included else ''}{_was(o)} "
-                          f"{_stay_label(o)}. Below your {_fmt_aed(threshold)} target.\n{o.title}")))
+                          f"{_stay_label(o)}{_note(o)}. Below your {_fmt_aed(threshold)} target.\n{o.title}")))
                 continue
             prev_best = db.previous_best(o)
             if drop_pct and prev_best and price <= prev_best * (1 - drop_pct / 100):

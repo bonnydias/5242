@@ -157,15 +157,49 @@ def test_booking_distance_counts_as_map_pin(cfg):
                                          "distance": "", "text": "AED 656"}, "a", "b", 1)).match == "confirmed"
 
 
-def test_agoda_api_and_card():
-    o = agoda.normalize_api({"hotelId": 42, "hotelName": "5242 Tower 2 1BR", "dailyRate": 310.5,
-                             "landingURL": "https://www.agoda.com/x", "latitude": 25.07, "longitude": 55.13},
-                            "2026-12-21", "2026-12-22", 1)
-    assert o.listing_id == "42" and o.price_total_aed == 310.5
-    c = agoda.normalize_card({"id": "", "name": "52|42 Tower 1 Studio", "price": "AED 299",
-                              "url": "https://www.agoda.com/52-42-tower-1/hotel/dubai-ae.html?x=1"},
-                             "2026-12-21", "2026-12-22", 1)
-    assert c.listing_id == "52-42-tower-1" and c.price_total_aed == 299
+def test_agoda_card_price_and_offer():
+    # card fields as seen live on 2026-12-20 (Agoda showed USD although AED was asked for)
+    card = {"name": "Sea View 2BD in new 52 42 tower Dubai Marina", "final": "USD\xa0350",
+            "label": "Per night before taxes USD\xa0350", "text": ""}
+    assert agoda.card_price_aed(card) == 1285.38                      # 350 x 3.6725 peg
+    assert agoda.card_price_aed({"final": "AED 410", "label": "", "text": ""}) == 410
+    assert agoda.card_price_aed({"final": "", "label": "", "text": "Sold out"}) is None
+    o = agoda.make_offer("32680189", card["name"], 400.0, "2027-01-13", "2027-01-16", 3, 5)
+    assert o.price_total_aed == 1260 and o.per_night_aed == 420 and o.fees_included is False
+    assert "selectedproperty=32680189" in o.url and "VAT" in o.extra["note"]
+
+
+def test_agoda_discovery_keeps_only_5242_names(cfg, monkeypatch):
+    from pathlib import Path
+    from towerwatch.building import BuildingMatcher
+    from towerwatch.sources.base import Context
+    feed = {"SuggestionList": [
+        {"Name": "The 5242 Tower 1 Dubai Marina - AL Maraseem", "ObjectID": 32885899},
+        {"Name": "Sea View 3Bedroom In 52/42 Tower in Dubai Marina", "ObjectID": 32915064},
+        {"Name": "Marina Gate 2 - Two Bedroom", "ObjectID": 111}]}
+    monkeypatch.setattr(agoda, "http_get", lambda url, ctx, accept_json=False: (200, json.dumps(feed)))
+    ctx = Context(cfg=cfg, matcher=BuildingMatcher(cfg["building"]), stays=[], debug_dir=Path("/tmp"))
+    state = {}
+    props = agoda.discover(ctx, state)
+    assert set(props) == {"32885899", "32915064"} and "agoda_props" in state
+
+
+def test_agoda_picks_stays_across_lengths(cfg):
+    from datetime import date
+    from pathlib import Path
+    from towerwatch.building import BuildingMatcher
+    from towerwatch.sources.base import Context
+    d = date(2026, 12, 20)
+    stays = [(d, 1), (date(2026, 12, 21), 1), (date(2026, 12, 22), 1), (d, 2), (d, 3), (date(2026, 12, 21), 3)]
+    ctx = Context(cfg=cfg, matcher=BuildingMatcher(cfg["building"]), stays=stays, debug_dir=Path("/tmp"))
+    assert agoda._pick_stays(ctx, 4) == [(d, 1), (d, 2), (d, 3), (date(2026, 12, 21), 1)]
+
+
+def test_property_finder_weekly_counts_per_night():
+    from towerwatch.sources.portals import pf_offer
+    o = pf_offer({"id": "1", "title": "Weekly 1BR", "price": {"value": 3500, "period": "weekly"},
+                  "location": {"full_name": "5242 Tower 1, 5242, Dubai Marina"}}, "weekly")
+    assert o.nights == 7 and o.per_night_aed == 500
 
 
 def test_saved_real_pages_still_parse():

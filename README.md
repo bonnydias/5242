@@ -23,10 +23,14 @@ no keys, passwords or personal details.
 |---|---|---|
 | **Airbnb** | 1-, 2- and 3-night stays per date, and 30-night (1-month) stays, all listings on the map around both towers | ✅ tested live |
 | **Booking.com** | 1-, 2- and 3-night stays: listings nearest the towers (5242 units come up 30–90 m away), keeps those that name 5242 | ✅ tested live |
-| **Property Finder** | daily, monthly and yearly rentals in 5242 Tower 1 and Tower 2 (all pages) | ✅ tested live |
-| **Agoda** | search page; or Agoda's official Affiliate API if you sign up (free) | ⛔ off in the cloud run (its page needs servers the cloud blocks). Works only on your own computer, untested |
-| **Bayut** | yearly / monthly / daily rentals | ⛔ off: Bayut answers bots with a "Security check" page |
-| **Dubizzle** | short-term section (1-month stays) and long-term rentals | ⛔ off in the cloud run (bot check). On your own computer it tries your home connection |
+| **Agoda** | the properties Agoda's own search suggestions return for "5242 Tower" (10 found), priced for 4 stays a day; prices are before taxes + 5% VAT estimate | ✅ tested live |
+| **Property Finder** | daily, weekly, monthly and yearly rentals in 5242 Tower 1 and Tower 2 (all pages) | ✅ tested live |
+| **Bayut** | yearly / monthly / daily rentals | ⛔ blocks automated visitors ("Security check"). Use Bayut's saved-search email alert |
+| **Dubizzle** | short-term section (1-month stays) and long-term rentals | ⛔ blocks automated visitors. Use Dubizzle's saved-search email alert |
+| **Expedia, Hotels.com** | same operators' 5242 units | ⛔ block automated visitors ("Bot or Not?") |
+| **Marriott Homes & Villas** | ~8 5242 units | ⛔ blocks automated visitors ("Access Denied") |
+| **Deluxe Holiday Homes** (deluxehomes.com) | manages many 5242 units | not added: prices load through its booking engine; its units are listed on Booking.com and Agoda, which are covered |
+| **Blueground** | furnished monthly stays | not added: its pages don't expose building names reliably; its units also appear on Property Finder / Dubizzle |
 
 The watcher never tries to get past a bot check, a captcha or a login. When a site blocks it, it says so
 once, so you know which site you're not covered on. For Bayut and Dubizzle, use their own **saved search
