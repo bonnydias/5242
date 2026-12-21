@@ -122,7 +122,9 @@ def normalize(card: dict, checkin: str, checkout: str, nights: int) -> Optional[
         source=NAME, listing_id=listing_id_from_url(url or card["name"]), title=card["name"], url=url,
         kind=NIGHTLY, price_total_aed=round(total, 2), checkin=checkin, checkout=checkout, nights=nights,
         base_per_night_aed=None, fees_included=fees_included,
-        text=" ".join(str(card.get(k, "")) for k in ("address", "unit")),
+        # The page address often names the building even when the title doesn't
+        # ("/hotel/ae/5242-tower-2-one-bed-low-floor-with-canal-view").
+        text=" ".join(str(card.get(k, "")) for k in ("address", "unit")) + " " + urlparse(url).path.replace("-", " "),
         extra={"distance_m": distance_m(card.get("distance") or ""),
                "original_price": original if original and original > total else None},
     )

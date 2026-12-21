@@ -212,3 +212,12 @@ def test_saved_real_pages_still_parse():
         pred, build = portals.SPECS[exp["source"]]
         offers = parse_page(html, pred, build, exp.get("period", "yearly"))
         assert len(offers) >= exp["min_listings"], meta.name
+
+
+def test_booking_url_slug_confirms_building(cfg):
+    from towerwatch.building import BuildingMatcher
+    card = {"name": "Vacationer Holiday Homes I Elegant 1 Bed I Canal Views", "price": "AED 1,930",
+            "url": "https://www.booking.com/hotel/ae/5242-tower-2-one-bed-low-floor-with-canal-view.en-gb.html?aid=1",
+            "text": "2 nights, 2 adults\nAED 1,930"}
+    o = BuildingMatcher(cfg["building"]).classify(booking.normalize(card, "2027-01-08", "2027-01-10", 2))
+    assert o.match == "confirmed" and o.tower == "2"
