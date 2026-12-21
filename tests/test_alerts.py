@@ -11,9 +11,9 @@ def night(price, lid="1", checkin="2026-12-21", base=None, beds=1.0, match=CONFI
 
 def test_deal_below_threshold(cfg):
     db = DB(cfg["storage"]["db_path"])
-    alerts = build_alerts(db, [night(399), night(400, lid="2"), night(650, lid="3")], cfg)
+    alerts = build_alerts(db, [night(499), night(500, lid="2"), night(650, lid="3")], cfg)
     assert [a.kind for a in alerts] == ["deal"]
-    assert "AED 399" in alerts[0].title and "Tower 1" in alerts[0].body
+    assert "AED 499" in alerts[0].title and "Tower 1" in alerts[0].body
 
 
 def test_compare_total_vs_base(cfg):
@@ -79,15 +79,15 @@ def test_monthly_drop(cfg):
     assert [a.kind for a in build_alerts(db, [m2], cfg)] == ["drop"]
 
 
-def test_monthly_stay_under_10k(cfg):
+def test_monthly_stay_under_12k(cfg):
     db = DB(cfg["storage"]["db_path"])
-    assert cfg["alerts"]["monthly_threshold_aed"] == 10000
+    assert cfg["alerts"]["monthly_threshold_aed"] == 12000
     pf = Offer(source="propertyfinder", listing_id="m1", title="Furnished 1BR monthly", url="u", kind=MONTHLY,
                price_total_aed=9500, bedrooms=1.0, tower="1", match=CONFIRMED)
     ab = Offer(source="airbnb", listing_id="a1", title="52|42 1BR", url="u", kind=MONTHLY, price_total_aed=9800,
                checkin="2027-01-10", checkout="2027-02-09", nights=30, match=CONFIRMED)
     too_much = Offer(source="propertyfinder", listing_id="m2", title="2BR", url="u", kind=MONTHLY,
-                     price_total_aed=15000, match=CONFIRMED)
+                     price_total_aed=12500, match=CONFIRMED)
     alerts = build_alerts(db, [pf, ab, too_much], cfg)
     assert [a.kind for a in alerts] == ["deal", "deal"]
     assert "1-month stay under target: AED 9,500" in alerts[0].title

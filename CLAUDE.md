@@ -2,9 +2,9 @@
 
 A price watcher for **5242 Tower 1 and Tower 2 (52|42 by Emaar), Dubai Marina**. It checks short stays
 (Airbnb, Booking.com, Agoda) and monthly/yearly rentals (Bayut, Property Finder, Dubizzle), keeps a
-price history in SQLite, and alerts the owner the moment **one night costs less than AED 400** (all-in,
+price history in SQLite, and alerts the owner the moment **one night costs less than AED 500** (all-in,
 per night, including 2- and 3-night stays because many hosts have a minimum stay) or **a 1-month stay
-costs less than AED 10,000** (Property Finder / Dubizzle monthly listings, Airbnb 30-night stays).
+costs less than AED 12,000** (Property Finder / Dubizzle monthly listings, Airbnb 30-night stays).
 The longer-term goal is a 12-month lease in the building, so long-term listings and price drops matter too.
 
 ## Commands

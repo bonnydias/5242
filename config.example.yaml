@@ -74,7 +74,7 @@ building:
 
 alerts:
   # The number that matters to you: alert when ONE NIGHT costs less than this.
-  nightly_threshold_aed: 400
+  nightly_threshold_aed: 500
   # total = everything the site charges for the night (nightly rate + cleaning + service fees + taxes shown)
   # base  = the headline nightly rate only (more alerts, but some will not be real deals)
   compare: total
@@ -86,7 +86,7 @@ alerts:
   alert_on_likely: true
   # 1-month stays: alert when a month costs less than this (Property Finder / Dubizzle monthly
   # listings, and Airbnb 30-night stays). null = no threshold.
-  monthly_threshold_aed: 10000
+  monthly_threshold_aed: 12000
   # Yearly rent target (null = none; you still get price-drop and new-listing alerts).
   yearly_threshold_aed: null
   # Alert when a tracked listing's price falls by at least this percentage.

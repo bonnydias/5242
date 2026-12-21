@@ -2,8 +2,8 @@
 
 A watcher for **5242 Tower 1 and Tower 2 (52|42 by Emaar), Dubai Marina**. Every Thursday morning a Claude Code
 cloud scheduled task checks Airbnb, Booking.com and Property Finder and sends you a notification from
-Claude. It tells you about any night under **AED 400** (all-in, including 2- and 3-night stays from hosts
-with a minimum stay), any **1-month stay under AED 10,000**, and the cheapest night and month seen.
+Claude. It tells you about any night under **AED 500** (all-in, including 2- and 3-night stays from hosts
+with a minimum stay), any **1-month stay under AED 12,000**, and the cheapest night and month seen.
 
 ## How the weekly cloud run works
 
@@ -35,7 +35,7 @@ no keys, passwords or personal details.
 The watcher never tries to get past a bot check, a captcha or a login. When a site blocks it, it says so
 once, so you know which site you're not covered on. For Bayut and Dubizzle, use their own **saved search
 alerts** (free, official): search "5242 Towers, Dubai Marina" for rent (on Dubizzle: Property for rent →
-Short-term → Monthly, max price 10,000), then tap "Save search" / "Get alerts".
+Short-term → Monthly, max price 12,000), then tap "Save search" / "Get alerts".
 
 ### What the first check found
 
@@ -46,14 +46,15 @@ Short-term → Monthly, max price 10,000), then tap "Save search" / "Get alerts"
 - **Minimum stays are real here:** a 3-night search showed 94 listings around the towers vs 60 for one
   night, including three 52|42 listings that never appear in 1-night searches. The same 1BR was
   AED 541/night on a 3-night stay vs AED 631 for one night.
-- **Airbnb 1-month stays (from 30 Dec):** 5242 units from AED 23,046. Peak season; nothing under AED 10,000 yet.
+- **Airbnb 1-month stays (from 30 Dec):** 5242 units from AED 23,046. Peak season; nothing under AED 12,000 yet.
 
-**When will AED 400 happen?** Probably not before spring. Nights that cheap show up in the low season
-(roughly June–September) and as last-minute gaps. In May 2026 one Vrbo 5242 unit was quoted around
-SGD 143 (≈ AED 410) all-in for one night. The watcher checks the next 4 nights on every run, because
-that's where same-week price cuts appear.
+**How close is it to the targets?** On 20 Dec (peak season) the cheapest 5242 night was AED 541 per
+night on a 3-night stay, about 8% above the AED 500 target, so a sub-500 night is plausible on quiet
+weekdays after New Year and likely in the low season (roughly June–September). The cheapest 1-month stay
+was AED 14,584 (Airbnb, 30 nights from 19 Jan) against the AED 12,000 target. The run always checks the
+7 nights until the next Thursday, because that's where same-week price cuts appear.
 
-## How "under AED 400" is decided
+## How "under AED 500" is decided
 
 - **Minimum stays:** many hosts and property managers require 2 or 3 nights, and Airbnb / Booking.com
   hide such a listing from any shorter search. So every run also searches 2- and 3-night stays and
@@ -71,11 +72,11 @@ that's where same-week price cuts appear.
   (5242 has none), are dropped.
 - You hear about the same deal once per 24 h, unless its price drops further.
 
-## 1-month stays under AED 10,000
+## 1-month stays under AED 12,000
 
-`monthly_threshold_aed: 10000` alerts on any 5242 monthly listing on Property Finder (and Dubizzle /
+`monthly_threshold_aed: 12000` alerts on any 5242 monthly listing on Property Finder (and Dubizzle /
 Bayut when they let the watcher in) and on Airbnb 30-night stays (move-in in 3 days, 2 weeks and a
-month, searched every 6 hours). In peak season expect AED 15,000+; sub-10,000 months are a summer thing.
+month, searched every 6 hours). In peak season expect AED 15,000+; sub-12,000 months are mostly a summer thing.
 Dubizzle and Property Finder monthly prices often exclude the Tourism Dirham (about AED 300 a month) and
 a refundable deposit.
 
