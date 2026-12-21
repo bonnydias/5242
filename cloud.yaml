@@ -16,7 +16,7 @@ search:
     - {nights: 3, always_check_next_days: 3, rotating_dates_per_run: 4}
 
 sources:
-  agoda: {enabled: true, max_stays: 4}   # 5242 properties found by name, priced for 4 of the day's stays
+  agoda: {enabled: true, max_stays: 3}   # 5242 properties found by name, priced for 3 stays spread over the window
   dubizzle: {enabled: false}   # answers cloud servers with a bot check (use Dubizzle's saved-search alert)
   bayut: {enabled: false}      # same
 

@@ -8,9 +8,17 @@ step by step. Do not change code, settings or the schedule during the run.
    `add_repo` (owner `bonnydias`, repo `5242`, access `push`) and clone it as that tool says. If it is
    already there, make sure it is current: `git pull --ff-only`. Run every later step from its root.
 2. **Install.** `pip install -q -r requirements.txt` (fast when the environment's setup script already did it).
-3. **Check prices.**
-   `CHROMIUM_PATH=/opt/pw-browsers/chromium python -m towerwatch --config cloud.yaml check --json > /tmp/run.json`
-   Exit code 0 = no new deal, 2 = new deal, 3 = every site failed. Takes about 10-15 minutes.
+3. **Check prices.** It takes 20-30 minutes, longer than one shell command may run, so start it in the
+   background and then WAIT FOR IT IN THE FOREGROUND. Never end your turn while it runs: ending the turn
+   sends the owner an unfinished notification.
+   ```bash
+   (CHROMIUM_PATH=/opt/pw-browsers/chromium python -m towerwatch --config cloud.yaml check --json > /tmp/run.json 2>/tmp/run.err; echo $? > /tmp/run.exit) &
+   ```
+   Then repeat this until `/tmp/run.exit` exists (each call stays under 10 minutes):
+   ```bash
+   for i in $(seq 1 18); do [ -f /tmp/run.exit ] && break; sleep 30; done; cat /tmp/run.exit 2>/dev/null || echo still running
+   ```
+   Exit code 0 = no new deal, 2 = new deal, 3 = every site failed.
 4. **Current deals.** `python -m towerwatch --config cloud.yaml deals` (nights under AED 400 and 1-month stays
    under AED 10,000 seen in the last 72 hours).
 4b. **Bayut and Dubizzle alert emails** (these sites block automated visitors, so their own saved-search
