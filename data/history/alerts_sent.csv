@@ -11,6 +11,7 @@ drop|airbnb|1838272166716982872|2027-01-06|1,2026-12-21T07:31:59+00:00,2537.0,"5
 drop|airbnb|1838272166716982872|2027-01-07|1,2026-12-21T07:31:59+00:00,2470.0,"5242 price drop on Airbnb: AED 2,470/night"
 drop|airbnb|1838272166716982872|2027-01-08|1,2026-12-21T07:31:59+00:00,2186.0,"5242 price drop on Airbnb: AED 2,186/night"
 drop|airbnb|1838272166716982872|2027-01-09|1,2026-12-21T07:31:59+00:00,2351.0,"5242 price drop on Airbnb: AED 2,351/night"
+drop|airbnb|637339023262012525|2026-12-25|2,2026-12-24T05:01:35+00:00,878.5,5242 price drop on Airbnb: AED 878/night (2-night stay)
 drop|airbnb|975224400650390356|2026-12-21|2,2026-12-21T07:31:59+00:00,1019.5,"5242 price drop on Airbnb: AED 1,020/night (2-night stay)"
 drop|airbnb|975224400650390356|2026-12-22|2,2026-12-21T07:31:59+00:00,1033.5,"5242 price drop on Airbnb: AED 1,034/night (2-night stay)"
 drop|airbnb|975224400650390356|2026-12-22|3,2026-12-21T07:31:59+00:00,965.0,5242 price drop on Airbnb: AED 965/night (3-night stay)
@@ -23,10 +24,13 @@ drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-21|2,2026-12-2
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-22|2,2026-12-21T07:31:59+00:00,720.5,5242 price drop on Booking.com: AED 720/night (2-night stay)
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-22|3,2026-12-21T07:31:59+00:00,660.33,5242 price drop on Booking.com: AED 660/night (3-night stay)
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-23|3,2026-12-21T07:31:59+00:00,671.67,5242 price drop on Booking.com: AED 672/night (3-night stay)
+drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-25|2,2026-12-24T05:01:35+00:00,600.0,5242 price drop on Booking.com: AED 600/night (2-night stay)
+drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-25|2,2026-12-24T05:01:35+00:00,2316.0,"5242 price drop on Booking.com: AED 2,316/night (2-night stay)"
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-21|2,2026-12-21T07:31:59+00:00,975.5,5242 price drop on Booking.com: AED 976/night (2-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-22|2,2026-12-21T07:31:59+00:00,989.0,5242 price drop on Booking.com: AED 989/night (2-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-22|3,2026-12-21T07:31:59+00:00,920.0,5242 price drop on Booking.com: AED 920/night (3-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-23|3,2026-12-21T07:31:59+00:00,942.67,5242 price drop on Booking.com: AED 943/night (3-night stay)
+lt-drop|propertyfinder|183378311|yearly|,2026-12-24T05:01:35+00:00,360000.0,"5242 rent drop on Property Finder: AED 360,000/year"
 lt-new|propertyfinder|185127794|yearly,2026-12-21T19:45:25+00:00,304999.0,"New 5242 yearly listing on Property Finder: AED 304,999"
 lt-new|propertyfinder|188234021|yearly,2026-12-21T19:45:25+00:00,129999.0,"New 5242 yearly listing on Property Finder: AED 129,999"
 lt-new|propertyfinder|189537608|yearly,2026-12-21T07:31:59+00:00,129000.0,"New 5242 yearly listing on Property Finder: AED 129,000"
@@ -38,3 +42,20 @@ lt-new|propertyfinder|189954991|yearly,2026-12-21T19:45:25+00:00,154990.0,"New 5
 lt-new|propertyfinder|189961061|yearly,2026-12-21T19:45:25+00:00,299900.0,"New 5242 yearly listing on Property Finder: AED 299,900"
 lt-new|propertyfinder|189965110|monthly,2026-12-21T19:45:25+00:00,14000.0,"New 5242 monthly listing on Property Finder: AED 14,000"
 lt-new|propertyfinder|189969159|yearly,2026-12-21T19:45:25+00:00,120000.0,"New 5242 yearly listing on Property Finder: AED 120,000"
+lt-new|propertyfinder|190376561|yearly,2026-12-24T05:01:35+00:00,179985.0,"New 5242 yearly listing on Property Finder: AED 179,985"
+lt-new|propertyfinder|190376607|yearly,2026-12-24T05:01:35+00:00,169985.0,"New 5242 yearly listing on Property Finder: AED 169,985"
+lt-new|propertyfinder|190379759|yearly,2026-12-24T05:01:35+00:00,179999.0,"New 5242 yearly listing on Property Finder: AED 179,999"
+lt-new|propertyfinder|190381305|yearly,2026-12-24T05:01:35+00:00,170000.0,"New 5242 yearly listing on Property Finder: AED 170,000"
+lt-new|propertyfinder|190397811|yearly,2026-12-24T05:01:35+00:00,320000.0,"New 5242 yearly listing on Property Finder: AED 320,000"
+lt-new|propertyfinder|190404536|yearly,2026-12-24T05:01:35+00:00,114990.0,"New 5242 yearly listing on Property Finder: AED 114,990"
+lt-new|propertyfinder|190404547|yearly,2026-12-24T05:01:35+00:00,130000.0,"New 5242 yearly listing on Property Finder: AED 130,000"
+lt-new|propertyfinder|190817351|yearly,2026-12-24T05:01:35+00:00,289999.0,"New 5242 yearly listing on Property Finder: AED 289,999"
+lt-new|propertyfinder|190817604|yearly,2026-12-24T05:01:35+00:00,340000.0,"New 5242 yearly listing on Property Finder: AED 340,000"
+lt-new|propertyfinder|190817959|yearly,2026-12-24T05:01:35+00:00,340000.0,"New 5242 yearly listing on Property Finder: AED 340,000"
+lt-new|propertyfinder|190819365|yearly,2026-12-24T05:01:35+00:00,169990.0,"New 5242 yearly listing on Property Finder: AED 169,990"
+lt-new|propertyfinder|190820507|yearly,2026-12-24T05:01:35+00:00,310000.0,"New 5242 yearly listing on Property Finder: AED 310,000"
+lt-new|propertyfinder|190827377|yearly,2026-12-24T05:01:35+00:00,190000.0,"New 5242 yearly listing on Property Finder: AED 190,000"
+lt-new|propertyfinder|190828750|yearly,2026-12-24T05:01:35+00:00,187000.0,"New 5242 yearly listing on Property Finder: AED 187,000"
+lt-new|propertyfinder|190837866|yearly,2026-12-24T05:01:35+00:00,118990.0,"New 5242 yearly listing on Property Finder: AED 118,990"
+lt-new|propertyfinder|190841266|yearly,2026-12-24T05:01:35+00:00,135000.0,"New 5242 yearly listing on Property Finder: AED 135,000"
+lt-new|propertyfinder|190843365|yearly,2026-12-24T05:01:35+00:00,299900.0,"New 5242 yearly listing on Property Finder: AED 299,900"

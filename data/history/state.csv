@@ -1,9 +1,9 @@
 key,value
 date_cursor,17
-last_fetch_agoda,1797882244.6178699
-last_fetch_airbnb,1797881668.159811
-last_fetch_booking,1797881944.35255
-last_fetch_propertyfinder,1797882325.0301278
+last_fetch_agoda,1798088423.4749377
+last_fetch_airbnb,1798087735.8035116
+last_fetch_booking,1798088064.7325091
+last_fetch_propertyfinder,1798088495.1172931
 seeded_propertyfinder,true
-source_cache,"{""airbnb_hash"": {""value"": ""870a371253b0e096972a6fcd7615cb0e34c8e99d3f1361abed2a5abdc6b9b627"", ""at"": 1797881405.627124}, ""airbnb_monthly_at"": 1797881668.104917, ""agoda_props"": {""at"": 1797837919.9567277, ""props"": {""32885899"": ""The 5242 Tower 1 Dubai Marina - AL Maraseem"", ""44683561"": ""Beach view 1BR Near JBR 52 42 Tower by Emaar"", ""52500081"": ""5242 Tower 2 - Chic Two Bedroom"", ""32915064"": ""Sea View 3Bedroom In 52/42 Tower in Dubai Marina"", ""32680189"": ""Sea View 2BD in new 52 42 tower Dubai Marina"", ""31073305"": ""Mesmerizing Sea View In 52/42 Tower - Dubai Marina"", ""34478041"": ""Marina 52 42 Tower - 2BR Sea View *FIFA PKG INCL*"", ""34460499"": ""KeyHost - 52|42 Tower - 2 BR Dubai Marina - 908"", ""28988293"": ""Sea View  2Bedroom In 52/42 Tower in Dubai Marina""}}}"
-stay_cursors,"{""1"": 20, ""2"": 8, ""3"": 11}"
+source_cache,"{""airbnb_hash"": {""value"": ""870a371253b0e096972a6fcd7615cb0e34c8e99d3f1361abed2a5abdc6b9b627"", ""at"": 1798087478.6583126}, ""airbnb_monthly_at"": 1798087735.7214134, ""agoda_props"": {""at"": 1798088079.9752975, ""props"": {""52500081"": ""5242 Tower 2 - Chic Two Bedroom"", ""31073305"": ""Mesmerizing Sea View In 52/42 Tower - Dubai Marina"", ""32885899"": ""The 5242 Tower 1 Dubai Marina - AL Maraseem"", ""87756120"": ""Sea View and Bluewaters 1 Bed Unit in 5242 Tower"", ""28988293"": ""Sea View  2Bedroom In 52/42 Tower in Dubai Marina"", ""59046707"": ""Alluring 1BR with Marina View at 5242 Tower 2 Dubai Marina by Deluxe Holiday Homes"", ""34460499"": ""KeyHost - 52|42 Tower - 2 BR Dubai Marina - 908"", ""32680189"": ""Sea View 2BD in new 52 42 tower Dubai Marina"", ""34478041"": ""Marina 52 42 Tower - 2BR Sea View *FIFA PKG INCL*"", ""32915064"": ""Sea View 3Bedroom In 52/42 Tower in Dubai Marina""}}}"
+stay_cursors,"{""1"": 27, ""2"": 11, ""3"": 15}"
