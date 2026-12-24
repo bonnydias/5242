@@ -1,8 +1,15 @@
 key,sent_at,price_aed,message
+drop|airbnb|1293921708885124225|2026-12-24|1,2026-12-24T17:27:36+00:00,894.0,5242 price drop on Airbnb: AED 894/night
+drop|airbnb|1293921708885124225|2026-12-24|2,2026-12-24T17:27:36+00:00,801.0,5242 price drop on Airbnb: AED 801/night (2-night stay)
+drop|airbnb|1293921708885124225|2026-12-25|1,2026-12-24T17:27:36+00:00,1008.0,"5242 price drop on Airbnb: AED 1,008/night"
 drop|airbnb|1773149160636040089|2026-12-21|1,2026-12-21T19:45:25+00:00,1338.0,"5242 price drop on Airbnb: AED 1,338/night"
 drop|airbnb|1773149160636040089|2026-12-21|2,2026-12-21T19:45:25+00:00,1133.0,"5242 price drop on Airbnb: AED 1,133/night (2-night stay)"
 drop|airbnb|1773149160636040089|2026-12-21|3,2026-12-21T19:45:25+00:00,1062.33,"5242 price drop on Airbnb: AED 1,062/night (3-night stay)"
+drop|airbnb|1836173568577352542|2026-12-25|3,2026-12-24T17:27:36+00:00,1455.67,"5242 price drop on Airbnb: AED 1,456/night (3-night stay)"
+drop|airbnb|1836173568577352542|2026-12-26|3,2026-12-24T17:27:36+00:00,1645.0,"5242 price drop on Airbnb: AED 1,645/night (3-night stay)"
 drop|airbnb|1838272166716982872|2026-12-25|1,2026-12-21T07:31:59+00:00,2422.0,"5242 price drop on Airbnb: AED 2,422/night"
+drop|airbnb|1838272166716982872|2026-12-25|2,2026-12-24T17:27:36+00:00,1747.0,"5242 price drop on Airbnb: AED 1,747/night (2-night stay)"
+drop|airbnb|1838272166716982872|2026-12-25|3,2026-12-24T17:27:36+00:00,1620.33,"5242 price drop on Airbnb: AED 1,620/night (3-night stay)"
 drop|airbnb|1838272166716982872|2026-12-26|1,2026-12-21T07:31:59+00:00,2452.0,"5242 price drop on Airbnb: AED 2,452/night"
 drop|airbnb|1838272166716982872|2026-12-27|1,2026-12-21T07:31:59+00:00,2537.0,"5242 price drop on Airbnb: AED 2,537/night"
 drop|airbnb|1838272166716982872|2027-01-04|1,2026-12-21T07:31:59+00:00,2274.0,"5242 price drop on Airbnb: AED 2,274/night"
@@ -18,6 +25,12 @@ drop|airbnb|975224400650390356|2026-12-22|3,2026-12-21T07:31:59+00:00,965.0,5242
 drop|airbnb|975224400650390356|2026-12-23|3,2026-12-21T07:31:59+00:00,989.0,5242 price drop on Airbnb: AED 989/night (3-night stay)
 drop|booking|5242-tower-2-one-bed-low-floor-with-canal-view|2026-12-23|1,2026-12-21T07:31:59+00:00,1268.0,"5242 price drop on Booking.com: AED 1,268/night"
 drop|booking|5242-tower-2-one-bed-low-floor-with-canal-view|2026-12-23|3,2026-12-21T19:45:25+00:00,817.0,5242 price drop on Booking.com: AED 817/night (3-night stay)
+drop|booking|5242-tower-2-one-bed-low-floor-with-canal-view|2026-12-25|2,2026-12-24T17:27:36+00:00,888.5,5242 price drop on Booking.com: AED 888/night (2-night stay)
+drop|booking|5242-tower-2-one-bed-low-floor-with-canal-view|2026-12-25|3,2026-12-24T17:27:36+00:00,816.0,5242 price drop on Booking.com: AED 816/night (3-night stay)
+drop|booking|5242-tower-2-one-bed-low-floor-with-canal-view|2026-12-26|3,2026-12-24T17:27:36+00:00,853.0,5242 price drop on Booking.com: AED 853/night (3-night stay)
+drop|booking|brand-new-dubai-eye-amp-jbr-beach-panorama|2026-12-24|1,2026-12-24T17:27:36+00:00,887.0,5242 price drop on Booking.com: AED 887/night
+drop|booking|brand-new-dubai-eye-amp-jbr-beach-panorama|2026-12-24|2,2026-12-24T17:27:36+00:00,793.0,5242 price drop on Booking.com: AED 793/night (2-night stay)
+drop|booking|brand-new-dubai-eye-amp-jbr-beach-panorama|2026-12-25|1,2026-12-24T17:27:36+00:00,999.0,5242 price drop on Booking.com: AED 999/night
 drop|booking|lovely-canal-view-apartment-in-dubai-marina-52-42-tower-16th-floor-1br|2026-12-22|3,2026-12-21T07:31:59+00:00,623.0,5242 price drop on Booking.com: AED 623/night (3-night stay)
 drop|booking|lovely-canal-view-apartment-in-dubai-marina-52-42-tower-16th-floor-1br|2026-12-23|3,2026-12-21T07:31:59+00:00,688.0,5242 price drop on Booking.com: AED 688/night (3-night stay)
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-21|2,2026-12-21T07:31:59+00:00,702.0,5242 price drop on Booking.com: AED 702/night (2-night stay)
@@ -25,11 +38,15 @@ drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-22|2,2026-12-2
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-22|3,2026-12-21T07:31:59+00:00,660.33,5242 price drop on Booking.com: AED 660/night (3-night stay)
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-23|3,2026-12-21T07:31:59+00:00,671.67,5242 price drop on Booking.com: AED 672/night (3-night stay)
 drop|booking|luxury-redefined-1br-apartment-in-emaar-5242|2026-12-25|2,2026-12-24T05:01:35+00:00,600.0,5242 price drop on Booking.com: AED 600/night (2-night stay)
-drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-25|2,2026-12-24T05:01:35+00:00,2316.0,"5242 price drop on Booking.com: AED 2,316/night (2-night stay)"
+drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-25|2,2026-12-24T17:27:36+00:00,1827.0,"5242 price drop on Booking.com: AED 1,827/night (2-night stay)"
+drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-25|3,2026-12-24T17:27:36+00:00,2080.33,"5242 price drop on Booking.com: AED 2,080/night (3-night stay)"
+drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-26|1,2026-12-24T17:27:36+00:00,2378.0,"5242 price drop on Booking.com: AED 2,378/night"
+drop|booking|seraya-17-4bdr-2-balconies-with-marina-views|2026-12-26|3,2026-12-24T17:27:36+00:00,2799.0,"5242 price drop on Booking.com: AED 2,799/night (3-night stay)"
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-21|2,2026-12-21T07:31:59+00:00,975.5,5242 price drop on Booking.com: AED 976/night (2-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-22|2,2026-12-21T07:31:59+00:00,989.0,5242 price drop on Booking.com: AED 989/night (2-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-22|3,2026-12-21T07:31:59+00:00,920.0,5242 price drop on Booking.com: AED 920/night (3-night stay)
 drop|booking|waves-spectacular-seaside-retreat-apt-with-views|2026-12-23|3,2026-12-21T07:31:59+00:00,942.67,5242 price drop on Booking.com: AED 943/night (3-night stay)
+lt-drop|airbnb|1012143883942965672|monthly|2027-01-07,2026-12-24T17:27:36+00:00,23516.0,"5242 rent drop on Airbnb: AED 23,516/month"
 lt-drop|propertyfinder|183378311|yearly|,2026-12-24T05:01:35+00:00,360000.0,"5242 rent drop on Property Finder: AED 360,000/year"
 lt-new|propertyfinder|185127794|yearly,2026-12-21T19:45:25+00:00,304999.0,"New 5242 yearly listing on Property Finder: AED 304,999"
 lt-new|propertyfinder|188234021|yearly,2026-12-21T19:45:25+00:00,129999.0,"New 5242 yearly listing on Property Finder: AED 129,999"
@@ -59,3 +76,6 @@ lt-new|propertyfinder|190828750|yearly,2026-12-24T05:01:35+00:00,187000.0,"New 5
 lt-new|propertyfinder|190837866|yearly,2026-12-24T05:01:35+00:00,118990.0,"New 5242 yearly listing on Property Finder: AED 118,990"
 lt-new|propertyfinder|190841266|yearly,2026-12-24T05:01:35+00:00,135000.0,"New 5242 yearly listing on Property Finder: AED 135,000"
 lt-new|propertyfinder|190843365|yearly,2026-12-24T05:01:35+00:00,299900.0,"New 5242 yearly listing on Property Finder: AED 299,900"
+lt-new|propertyfinder|191265877|yearly,2026-12-24T17:27:36+00:00,129990.0,"New 5242 yearly listing on Property Finder: AED 129,990"
+lt-new|propertyfinder|191271510|monthly,2026-12-24T17:27:36+00:00,26000.0,"New 5242 monthly listing on Property Finder: AED 26,000"
+lt-new|propertyfinder|191279900|yearly,2026-12-24T17:27:36+00:00,125000.0,"New 5242 yearly listing on Property Finder: AED 125,000"
