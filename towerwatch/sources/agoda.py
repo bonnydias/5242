@@ -161,6 +161,7 @@ def fetch(ctx: Context, db_state: Optional[dict] = None) -> SourceResult:
     res.notes.append(f"{len(props)} Agoda properties name 5242; priced for {len(stays)} stays")
 
     from .browser import browser_page, dismiss_cookie_banners
+    sold_out = 0
     try:
         with browser_page(ctx) as page:
             for d, nights in stays:
@@ -184,6 +185,10 @@ def fetch(ctx: Context, db_state: Optional[dict] = None) -> SourceResult:
                         errors.append(f"{checkin} x{nights} {pid}: no result cards")
                         continue
                     card = page.evaluate(CARD_JS, pid)
+                    if card and re.search(r"sold out", card.get("text") or "", re.I):
+                        sold_out += 1   # "Sold out on your dates!" (seen live 25 Dec for Jan dates)
+                        ctx.pause()
+                        continue
                     price = card_price_aed(card) if card else None
                     if price:   # not shown = not available for these dates
                         res.offers.append(make_offer(pid, card.get("name") or name, price, checkin, checkout, nights, vat))
@@ -191,6 +196,8 @@ def fetch(ctx: Context, db_state: Optional[dict] = None) -> SourceResult:
                     ctx.pause()
     except Exception as exc:  # noqa: BLE001
         errors.append(str(exc)[:300])
-    res.ok = (not errors) or bool(res.offers)
+    if sold_out:
+        res.notes.append(f"{sold_out} of {len(props) * len(stays)} property-stays were sold out on Agoda")
+    res.ok = (not errors) or bool(res.offers) or sold_out > 0
     res.error = "; ".join(errors[:5])
     return res

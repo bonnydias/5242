@@ -44,6 +44,7 @@ step by step. Do not change code, settings or the schedule during the run.
    - Then each deal on its own line: price per night (or per month), dates, stay length, tower/bedrooms if
      known, site, link. Mark "building unverified" ones as such.
    - Then up to 3 lines for new 5242 listings from the Bayut / Dubizzle alert emails (step 4b), if any.
+   - If Agoda's note says its properties were sold out, say "Agoda: sold out for those dates" rather than "no prices".
    - Then one line naming any site that failed, and, if a site has failed 3 runs in a row
      (`python -m towerwatch --config cloud.yaml status`), suggest running `/fix-source <site>`.
    - If step 3 exited with 3, say plainly that no site could be checked today.
